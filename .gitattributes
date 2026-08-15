@@ -1,0 +1,29 @@
+# Normalize all text files to LF in the repository.
+# Working-copy endings are still native, so Windows editors behave normally.
+* text=auto eol=lf
+
+# Shell scripts must stay LF. A CRLF gradlew fails on macOS/Linux with
+# "bad interpreter: /bin/sh^M".
+gradlew     text eol=lf
+*.sh        text eol=lf
+
+# Windows batch files are the mirror case and need CRLF.
+gradlew.bat text eol=crlf
+*.bat       text eol=crlf
+
+# Binaries: never touch line endings, never diff as text.
+*.jar       binary
+*.webp      binary
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.so        binary
+*.aar       binary
+*.apk       binary
+*.aab       binary
+*.keystore  binary
+*.jks       binary
+*.ttf       binary
+*.otf       binary
